@@ -24,7 +24,6 @@ styleEl.textContent = `
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
   .relay-row { display: flex; justify-content: space-between; align-items: center; background: var(--sub); border: 1px solid var(--border); padding: 12px 14px; border-radius: 11px; margin-top: 8px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  @media(max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
 `;
 document.head.appendChild(styleEl);
 
@@ -59,6 +58,11 @@ async function api(url, method, body) {
   if (body) opts.body = JSON.stringify(body);
   const res = await fetch(url, opts);
   return res.json();
+}
+
+function logout() {
+  localStorage.clear();
+  location.reload();
 }
 
 function renderAuth() {
@@ -124,11 +128,6 @@ async function renderAdminPanel() {
   });
   wrap.append(head, stats, reqCard);
   root.appendChild(wrap);
-}
-
-function logout() {
-  localStorage.clear();
-  location.reload();
 }
 
 async function initApp() {
